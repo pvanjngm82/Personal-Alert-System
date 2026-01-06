@@ -1,0 +1,447 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Poppins", "Inter", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: #e5e7eb;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(14px);
+  background: rgba(15, 23, 42, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #cbd5f5;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* SIGNUP BUTTON */
+.btn-signup {
+  padding: 8px 18px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #38bdf8, #22c55e);
+  color: #020617 !important;
+  font-weight: 600;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-signup:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(34, 197, 94, 0.6);
+}
+
+/* HERO SECTION */
+.hero {
+  max-width: 900px;
+  margin: 120px auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffffff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.tagline {
+  font-size: 16px;
+  color: #cbd5f5;
+  opacity: 0.85;
+}
+/* AUTH PAGES */
+.auth-container {
+  max-width: 420px;
+  margin: 120px auto;
+  padding: 40px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(18px);
+  border-radius: 16px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.auth-container h1 {
+  margin-bottom: 10px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #94a3b8;
+  margin-bottom: 25px;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.auth-container button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #38bdf8, #22c55e);
+  color: #020617;
+  transition: transform 0.25s ease;
+}
+
+.auth-container button:hover {
+  transform: translateY(-2px);
+}
+
+.switch {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.switch a {
+  margin-left: 6px;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+.dashboard-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.emergency-btn {
+  background: #dc2626;
+  color: white;
+  padding: 16px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  margin: 20px 0;
+}
+
+.emergency-btn:hover {
+  background: #b91c1c;
+}
+
+.alert-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.alert-table th, .alert-table td {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #020617;
+  color: #fff;
+}
+
+.logo {
+  color: #38bdf8;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-link {
+  color: #e5e7eb;
+  text-decoration: none;
+}
+
+.user-menu {
+  position: relative;
+  cursor: pointer;
+}
+
+.user-name {
+  font-weight: 500;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  background: #0f172a;
+  list-style: none;
+  padding: 10px 0;
+  display: none;
+  border-radius: 6px;
+}
+
+.dropdown li {
+  padding: 8px 20px;
+}
+
+.dropdown li a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  background: rgba(15, 23, 42, 0.95);
+  list-style: none;
+  padding: 10px 0;
+  display: none;
+  border-radius: 10px;
+  min-width: 160px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* =========================
+   DASHBOARD – MODERN THEME
+========================= */
+
+.dashboard-container {
+  max-width: 1100px;
+  margin: 80px auto;
+  padding: 40px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.dashboard-container h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.dashboard-container p {
+  color: #94a3b8;
+  margin-bottom: 28px;
+}
+
+/* =========================
+   EMERGENCY ALERT BUTTON
+========================= */
+
+.emergency-btn {
+  width: 100%;
+  padding: 18px;
+  border-radius: 14px;
+  border: none;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.emergency-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 45px rgba(239, 68, 68, 0.75);
+}
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.dashboard-container h2 {
+  margin-top: 50px;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #e5e7eb;
+  border-left: 4px solid #38bdf8;
+  padding-left: 12px;
+}
+
+/* =========================
+   ALERT HISTORY TABLE
+========================= */
+
+.alert-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.alert-table th {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: #94a3b8;
+  padding: 12px 14px;
+}
+
+.alert-table td {
+  background: rgba(2, 6, 23, 0.85);
+  padding: 16px 14px;
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+.alert-table tr td:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.alert-table tr td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+/* STATUS BADGE LOOK */
+.alert-table td:nth-child(3) {
+  font-weight: 600;
+  color: #22c55e;
+}
+
+/* =========================
+   TRUSTED CONTACT FORM
+========================= */
+
+.dashboard-container form[action="/contacts/add"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.dashboard-container form input {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.dashboard-container form button {
+  padding: 14px 22px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #38bdf8, #22c55e);
+  color: #020617;
+  transition: transform 0.25s ease;
+}
+
+.dashboard-container form button:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 25px;
+  }
+
+  .dashboard-container form[action="/contacts/add"] {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-btn {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,41 @@
+doctype html
+html
+  head
+    title= title
+    link(rel='stylesheet', href='/stylesheets/style.css')
+
+  body
+    // NAVBAR
+    nav.navbar
+      .nav-left
+        a.logo(href="/dashboard") 🔔 Personal Alert System
+
+      .nav-right
+        if user
+          .user-menu(onclick="toggleMenu()")
+            span.user-name 👤 #{user.name}
+            ul.dropdown(id="userDropdown")
+              li
+                a(href="/dashboard") Dashboard
+              li
+                a(href="/logout") Logout
+        else
+          a.nav-link(href="/login") Login
+          a.nav-link(href="/signup") Sign Up
+
+    // PAGE CONTENT
+    block content
+
+    // 🔽 ADD SCRIPT HERE (IMPORTANT)
+    script.
+      function toggleMenu() {
+        const menu = document.getElementById('userDropdown');
+        menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+      }
+
+      document.addEventListener('click', function(e) {
+        const userMenu = document.querySelector('.user-menu');
+        if (userMenu && !userMenu.contains(e.target)) {
+          document.getElementById('userDropdown').style.display = 'none';
+        }
+      })

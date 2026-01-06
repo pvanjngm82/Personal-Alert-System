@@ -1,0 +1,81 @@
+extends layout
+
+block content
+  .dashboard-container
+    h1 Welcome, #{user.name} 👋
+    p Stay safe. Trigger an emergency alert if needed.
+
+    // Emergency Alert Button
+    form#alertForm(method="POST" action="/alerts/emergency")
+      input(type="hidden" name="message" value="Emergency Alert Triggered")
+      input(type="hidden" name="latitude" id="latitude")
+      input(type="hidden" name="longitude" id="longitude")
+      button.emergency-btn(type="submit") 🚨 SEND EMERGENCY ALERT
+
+    h2 Alert History
+
+    if alerts.length === 0
+      p No alerts triggered yet.
+    else
+      table.alert-table
+        tr
+          th Type
+          th Message
+          th Status
+          th Date
+          th Location
+        each alert in alerts
+          tr
+            td= alert.alert_type
+            td= alert.message
+            td= alert.status
+            td= new Date(alert.created_at).toLocaleString()
+            td
+              if alert.latitude && alert.longitude
+                | 📍 #{alert.latitude}, #{alert.longitude}
+              else
+                | Not Available
+       h2.profile-title Profile
+
+    .profile-card
+      .profile-item
+        span.label Name
+        span.value #{user.name}
+
+      .profile-item
+        span.label Email
+        span.value #{user.email}
+
+      .profile-item
+        span.label Total Alerts
+        span.value #{alerts.length}
+
+    h2 Trusted Contacts
+
+    form(method="POST" action="/contacts/add")
+      input(type="text" name="name" placeholder="Contact Name" required)
+      input(type="text" name="contact" placeholder="Phone or Email" required)
+      button(type="submit") Add Contact
+
+  // Geolocation Script
+  script.
+    document.getElementById('alertForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          function (position) {
+            document.getElementById('latitude').value = position.coords.latitude;
+            document.getElementById('longitude').value = position.coords.longitude;
+            e.target.submit();
+          },
+          function () {
+            alert('Location access denied. Alert will be sent without location.');
+            e.target.submit();
+          }
+        );
+      } else {
+        alert('Geolocation not supported.');
+        e.target.submit();
+      }
+    });
